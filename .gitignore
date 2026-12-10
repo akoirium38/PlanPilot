@@ -1,0 +1,29 @@
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+*.code-workspace
+.history/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Local notes (not committed)
+project-local-note.md
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Language-specific entries (e.g. bin/, obj/) are added once the backend language is decided in PRD.md
