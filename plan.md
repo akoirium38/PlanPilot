@@ -47,7 +47,7 @@ Each workflow is a Mermaid flowchart (`flowchart TD`) in `docs/workflows/`, cove
 - [ ] 3.6 2.6 Member ticks own task done — D1 (API/RLS) + D2 (UI)
 - [ ] 3.7 2.7 Chatbox edit via MCP tools — D1 (MCP tools + AI) + D2 (chat UI)
 - [x] 3.8 2.8 Load chat history — D2
-- [ ] 3.9 2.9 Promote / demote co-lead — D1 (API/RLS) + D2 (UI)
+- [ ] 3.9 2.9 Promote / demote co-lead — D1 (API/RLS) + D2 (UI) (D1 part done: `PUT /projects/{id}/members/{member_id}/role`; D2 part open)
 
 ### Stage 4 — Test & release
 - [ ] 4.1 End-to-end test of all workflows (happy path + edge cases)
