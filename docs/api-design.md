@@ -211,7 +211,7 @@ Returns: `200` + Member, and `"changed": false` if the member already had that r
 ---
 
 ### `POST /projects/{project_id}/members/{member_id}/invite` — editor, 2.3 A
-Body: `{ "email": "binh@x.com" }`. Saves the email on the member, revokes any old pending invite, and creates a new one that expires in 7 days.
+Body: `{ "email": "binh@x.com" }`. Calls `public.create_invite()` (added in 3.3), which in **one transaction** saves the email on the member (lowercased), revokes any old pending invite, and creates a new one that expires in 7 days. It runs with the caller's own rights, so RLS still applies. The API makes a random token, sends only its SHA-256 hash to the database, and puts the raw token in the link. The link's base comes from `FRONTEND_URL`.
 
 Returns `201`:
 ```json
@@ -225,6 +225,8 @@ The raw token appears **only in this response**. The database stores its hash (2
 | E3 member already joined | 409 | `MEMBER_ALREADY_JOINED` |
 | E4 email used by another member | 409 | `EMAIL_IN_PROJECT` |
 | E5 DB error | 500 | `INTERNAL_ERROR` |
+| Member not in this project | 404 | `MEMBER_NOT_FOUND` |
+| Two invites for the same member at the same moment | 409 | `CONFLICT` (try again) |
 
 ### `GET /projects/{project_id}/invites` — editor
 Returns: a list of `{ id, member_id, email, state: "pending | expired | accepted | revoked", expires_at, created_at, accepted_at }`. Tokens are never included.

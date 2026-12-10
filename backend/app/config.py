@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     environment: str = "development"
     # Origins allowed to call the API from a browser (2.13: the Next.js dev server only).
     cors_origins: list[str] = ["http://localhost:3000"]
+    # Used to build links that open the frontend, e.g. invite links (2.3).
+    frontend_url: str = "http://localhost:3000"
 
     # Supabase (hosted). Optional here so the app and unit tests run without them.
     supabase_url: str | None = None

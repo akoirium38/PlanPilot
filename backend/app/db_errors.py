@@ -29,6 +29,8 @@ def to_api_error(exc: APIError, codes: dict[str, tuple[int, str]] | None = None)
     if code == "P0001" and codes and message in codes:
         status, text = codes[message]
         return ApiError(status, message, text)
+    if code == "23505":  # unique_violation: someone else saved the same thing first
+        return ApiError(409, "CONFLICT", "This was changed at the same time. Try again.")
     if code in _INPUT_ERRORS:
         return ApiError(422, "INVALID_INPUT", f"Invalid input: {_INPUT_ERRORS[code]}.")
     # Unknown: let the 500 handler log it (the message never reaches the client).
