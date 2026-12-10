@@ -222,6 +222,7 @@ def test_task_cannot_point_to_a_milestone_of_another_project(leader: Client, pro
             "p_name": "RLS test: other project",
             "p_description": "temporary",
             "p_deadline": str(date.today() + timedelta(days=30)),
+            "p_members": [{"display_name": "Temp member", "team_role": "QA"}],
         },
     ).execute()
     other_id = other.data

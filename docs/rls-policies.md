@@ -123,7 +123,7 @@ Some actions can't be expressed as plain row access, or they need to touch rows 
 
 | Function | Workflow | Checks inside, then writes |
 |---|---|---|
-| `public.create_project(name, description, goals, deadline, leader_display_name)` → `uuid` | 2.2 | Logged in. Inserts the `projects` row and the `project_members` leader row (`user_id = auth.uid()`) in one transaction. This is how "exactly one leader" (2.10) starts out |
+| `public.create_project(name, description, deadline, members, goals, leader_display_name, leader_team_role, leader_skills)` → `uuid` | 2.2 | Logged in, deadline after today, 1–50 members, no duplicate names. Inserts the `projects` row, the leader row (`user_id = auth.uid()`) and the team members in one transaction. This is how "exactly one leader" (2.10) starts out. Changed in 3.2 to take the team |
 | `public.accept_invite(token text)` → `uuid` (project id) | 2.3 B | Hashes the token and finds the invite. Checks: not revoked or used, not expired, invite email = the caller's email (`auth.jwt() ->> 'email'`), caller not already in the project. Then links `user_id` and marks the invite accepted in one transaction. Each failure raises its own error code so the UI shows the right message |
 | `public.set_member_role(member_id uuid, new_role member_role)` | 2.9 | Caller is the project leader. Target exists in that project, isn't the leader, has joined, and `new_role` is `member` or `co_lead`. Then updates `role` |
 

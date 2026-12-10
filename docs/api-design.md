@@ -107,15 +107,33 @@ Body: `{ "display_name": "An Nguyen" }` (1–100 chars). Returns: the profile. E
 ---
 
 ### `POST /projects` — 2.2
-Calls `public.create_project()`, which creates the project and makes me its leader in one transaction (2.11).
+Creates the project **and its team in one request** (decided in 3.2, to match workflow 2.2). It calls `public.create_project()`, which saves the project, makes me its leader and adds the team in one transaction. The team members start with no account (2.3).
 
 Body:
 ```json
-{ "name": "PlanPilot", "description": "…", "goals": "…", "deadline": "2027-03-01", "leader_display_name": "An" }
+{
+  "name": "PlanPilot", "description": "…", "goals": "…", "deadline": "2027-03-01",
+  "leader_display_name": "An", "leader_team_role": "PM", "leader_skills": ["Planning"],
+  "members": [
+    { "display_name": "Binh", "team_role": "BE", "skills": ["Python", "SQL"] }
+  ]
+}
 ```
-`goals` is optional. `leader_display_name` defaults to my profile name.
+- `goals` and all `leader_*` fields are optional. `leader_display_name` defaults to my profile name.
+- `deadline` must be **after today** (2.2 D).
+- `members`: 1–50 members, not counting the leader (2.2 L). Each needs `display_name` (1–100 chars) and `team_role` (1–50 chars). `skills` is optional, with up to 20 items, and duplicates are removed.
+- Text is trimmed.
 
-Returns: `201` + Project. Errors: 422 `INVALID_INPUT` (empty name, text too long, deadline before today).
+Returns: `201` + Project, with a `members` list (Member, leader first).
+
+| 2.2 step | Status | Code |
+|---|---|---|
+| C / H missing or invalid fields, D deadline not after today, L no members | 422 | `INVALID_INPUT`, with the fields in `details` (e.g. `members.0.team_role`) |
+| I two members with the same name (case-insensitive, leader included) | 409 | `DUPLICATE_MEMBER`, with `details` pointing at the member |
+| E7 session expired | 401 | `AUTH_EXPIRED` |
+| E6 server error | 500 | `INTERNAL_ERROR` |
+
+The database checks the deadline, the member count and duplicate names again, so calling `create_project()` directly can't skip them. If it does catch something, it returns `DEADLINE_NOT_IN_FUTURE`, `MEMBERS_REQUIRED`, `TOO_MANY_MEMBERS` or `DUPLICATE_MEMBER`.
 
 **Project:**
 ```json
