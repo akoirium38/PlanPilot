@@ -33,20 +33,20 @@ Each workflow is a Mermaid flowchart (`flowchart TD`) in `docs/workflows/`, cove
 ### Stage 3 — Implement
 **Setup**
 - [x] 3.0.1 Initialize backend: Python + FastAPI + pytest, finish VS Code setup (`launch.json`, `tasks.json`) — D1
-- [ ] 3.0.2 Initialize frontend: Next.js (TypeScript) + test framework — D2
+- [x] 3.0.2 Initialize frontend: Next.js (TypeScript) + test framework — D2
 - [x] 3.0.3 Supabase (decide hosted vs local CLI), migrations, RLS policies, seed data — D1
 - [x] 3.0.4 MCP server skeleton (Python MCP SDK) + Gemini client with tool calling (Google AI Studio API key in `.env`) — D1
 - [ ] 3.0.5 Auth wiring: Supabase Auth in frontend, JWT verification in FastAPI — Both
 
 **Functions**
-- [ ] 3.1 2.1 Sign up / log in — D2
+- [x] 3.1 2.1 Sign up / log in — D2
 - [ ] 3.2 2.2 Create project + enter team — D1 (API) + D2 (UI)
 - [ ] 3.3 2.3 Invite member + accept invite — D1 (API) + D2 (UI)
 - [ ] 3.4 2.4 AI plan generation — D1 (AI) + D2 (UI)
-- [ ] 3.5 2.5 View plan (role-based) — D2
+- [x] 3.5 2.5 View plan (role-based) — D2
 - [ ] 3.6 2.6 Member ticks own task done — D1 (API/RLS) + D2 (UI)
 - [ ] 3.7 2.7 Chatbox edit via MCP tools — D1 (MCP tools + AI) + D2 (chat UI)
-- [ ] 3.8 2.8 Load chat history — D2
+- [x] 3.8 2.8 Load chat history — D2
 - [ ] 3.9 2.9 Promote / demote co-lead — D1 (API/RLS) + D2 (UI)
 
 ### Stage 4 — Test & release
