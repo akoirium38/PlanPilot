@@ -23,6 +23,19 @@ class Settings(BaseSettings):
     # Password for the demo users created by scripts/seed.py (dev only).
     seed_user_password: str | None = None
 
+    # Gemini (Google AI Studio)
+    gemini_api_key: str | None = None
+    gemini_model: str | None = None
+    gemini_timeout_seconds: float = 30.0
+
+    # MCP server (docs/mcp-tools.md): its own process on localhost
+    mcp_host: str = "127.0.0.1"
+    mcp_port: int = 8001
+
+    @property
+    def mcp_server_url(self) -> str:
+        return f"http://{self.mcp_host}:{self.mcp_port}/mcp"
+
 
 @lru_cache
 def get_settings() -> Settings:

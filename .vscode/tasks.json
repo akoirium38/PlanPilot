@@ -17,11 +17,27 @@
       "problemMatcher": []
     },
     {
+      "label": "Backend: MCP server",
+      "type": "shell",
+      "command": "uv run python -m app.mcp_server",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
       "label": "Backend: test",
       "type": "shell",
       "command": "uv run pytest",
       "options": { "cwd": "${workspaceFolder}/backend" },
       "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: integration tests (Supabase, Gemini)",
+      "type": "shell",
+      "command": "uv run pytest -m integration",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "group": "test",
       "problemMatcher": []
     },
     {

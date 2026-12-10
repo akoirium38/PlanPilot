@@ -5,6 +5,8 @@ description = "PlanPilot backend: FastAPI API, AI orchestration and MCP server"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi[standard]>=0.166.0",
+    "google-genai>=3.9.0",
+    "mcp>=2.3.0",
     "pydantic-settings>=2.16.4",
     "supabase>=2.34.1",
 ]

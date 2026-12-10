@@ -12,6 +12,14 @@
       "justMyCode": true
     },
     {
+      "name": "Backend: MCP server (debug)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "app.mcp_server",
+      "cwd": "${workspaceFolder}/backend",
+      "justMyCode": true
+    },
+    {
       "name": "Backend: pytest (current file)",
       "type": "debugpy",
       "request": "launch",
