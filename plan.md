@@ -12,14 +12,14 @@ Owner: **D1** = Dev 1 (backend, AI, MCP), **D2** = Dev 2 (frontend, UI), **Both*
 Each workflow is a Mermaid flowchart (`flowchart TD`) in `docs/workflows/`, covering the happy path and the edge cases (invalid input, errors, duplicates, timeouts, permission denied, etc.).
 
 **Workflows**
-- [ ] 2.1 Workflow: Sign up / log in (Supabase Auth) — D2
-- [ ] 2.2 Workflow: Create project + enter team (members, roles, skills, availability) — D2
+- [x] 2.1 Workflow: Sign up / log in (Supabase Auth) — D2
+- [x] 2.2 Workflow: Create project + enter team (members, roles, skills) — D2
 - [x] 2.3 Workflow: Invite member + accept invite (expired / used / wrong-email invite) — D1
 - [x] 2.4 Workflow: AI plan generation with Gemini (timeout, invalid output, regenerate) — D1
-- [ ] 2.5 Workflow: View plan (leader / co-lead / member view, no access) — D2
+- [x] 2.5 Workflow: View plan (leader / co-lead / member view, no access) — D2
 - [x] 2.6 Workflow: Member ticks own task done (not own task → denied) — D1
 - [x] 2.7 Workflow: Chatbox edit — message → Gemini → MCP tool calls → validate → save → reply (ambiguous request, invalid change, tool error, member tries to edit → denied) — D1
-- [ ] 2.8 Workflow: Load chat history — D2
+- [x] 2.8 Workflow: Load chat history — D2
 - [x] 2.9 Workflow: Leader promotes / demotes co-lead (not leader → denied, target not a member) — D1
 
 **Data, API & UI**
