@@ -251,7 +251,7 @@ Constraints and indexes:
 | `role` | chat_role | not null |
 | `author_id` | uuid | nullable, FK → `profiles(id)` on delete set null |
 | `content` | text | not null, 1–8000 chars |
-| `tool_calls` | jsonb | nullable. Summary of applied / failed changes (2.7) |
+| `tool_calls` | jsonb | nullable. Summary of applied / failed changes, and a destructive change waiting for the leader's "yes" (2.7, 2.12) |
 | `created_at` | timestamptz | not null |
 
 Constraints and indexes:
