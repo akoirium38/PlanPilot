@@ -3,7 +3,7 @@
 > Status: **Approved** (2026-12-10).
 
 ## 1. Overview
-PlanPilot is an AI team planning assistant. A team leader describes a project and the team (members, roles such as BE/FE, skills, availability). The AI then generates a detailed plan with milestones, tasks, timelines and an assignment for each member. The leader can refine the plan through a chatbox, and members see the shared plan and track their own work.
+PlanPilot is an AI team planning assistant. A team leader describes a project and the team (members, roles such as BE/FE, skills). The AI then generates a detailed plan with milestones, tasks, timelines and an assignment for each member. The leader can refine the plan through a chatbox, and members see the shared plan and track their own work.
 
 ## 2. Users & roles
 | Role | Can do |
@@ -16,7 +16,7 @@ PlanPilot is an AI team planning assistant. A team leader describes a project an
 | # | Feature | Description |
 |---|---|---|
 | F1 | Login & sharing | Users sign up / log in. Members join a project by invite and see the shared plan. |
-| F2 | Project & team setup | Leader enters project description, goals, deadline, and team members (name, role, skills, availability). |
+| F2 | Project & team setup | Leader enters project description, goals, deadline, and team members (name, role, skills). |
 | F3 | AI plan generation | Turns the project and team details into milestones, tasks, timelines and a per-member workplan. |
 | F4 | Chatbox editing | Leader changes scope, reassigns jobs, or shifts timelines and milestones in plain language. The AI applies the changes through MCP tools. |
 | F5 | Role-based access | Leader edits everything; members only view the plan and tick their own tasks done. Enforced in the database (RLS), not only in the UI. |
@@ -53,6 +53,7 @@ Proposed repo layout: `frontend/` (Next.js), `backend/` (FastAPI + MCP server), 
 | Manual editing | Both allowed in the long run; MVP is chat-only, forms added if time allows (F8) |
 | Multiple leaders | Exactly 1 leader per project, plus an optional co-lead role (F7) |
 | Deployment | Run locally for now (frontend + backend on localhost) |
+| Member availability | Not collected or used for planning (removed during design, 2026-12-10) |
 
 ## 8. Open points
 - Supabase: hosted free-tier project or local via Supabase CLI (Docker)? Decide at task 3.0.3.

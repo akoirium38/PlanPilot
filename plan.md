@@ -14,16 +14,16 @@ Each workflow is a Mermaid flowchart (`flowchart TD`) in `docs/workflows/`, cove
 **Workflows**
 - [ ] 2.1 Workflow: Sign up / log in (Supabase Auth) — D2
 - [ ] 2.2 Workflow: Create project + enter team (members, roles, skills, availability) — D2
-- [ ] 2.3 Workflow: Invite member + accept invite (expired / used / wrong-email invite) — D1
-- [ ] 2.4 Workflow: AI plan generation with Gemini (timeout, invalid output, regenerate) — D1
+- [x] 2.3 Workflow: Invite member + accept invite (expired / used / wrong-email invite) — D1
+- [x] 2.4 Workflow: AI plan generation with Gemini (timeout, invalid output, regenerate) — D1
 - [ ] 2.5 Workflow: View plan (leader / co-lead / member view, no access) — D2
-- [ ] 2.6 Workflow: Member ticks own task done (not own task → denied) — D1
-- [ ] 2.7 Workflow: Chatbox edit — message → Gemini → MCP tool calls → validate → save → reply (ambiguous request, invalid change, tool error, member tries to edit → denied) — D1
+- [x] 2.6 Workflow: Member ticks own task done (not own task → denied) — D1
+- [x] 2.7 Workflow: Chatbox edit — message → Gemini → MCP tool calls → validate → save → reply (ambiguous request, invalid change, tool error, member tries to edit → denied) — D1
 - [ ] 2.8 Workflow: Load chat history — D2
-- [ ] 2.9 Workflow: Leader promotes / demotes co-lead (not leader → denied, target not a member) — D1
+- [x] 2.9 Workflow: Leader promotes / demotes co-lead (not leader → denied, target not a member) — D1
 
 **Data, API & UI**
-- [ ] 2.10 Database design `docs/db-design.md` (ERD, tables: profiles, projects, project_members (role: leader / co_lead / member), invites, milestones, tasks, chat_messages; constraints incl. exactly one leader per project) — D1
+- [x] 2.10 Database design `docs/db-design.md` (ERD, tables: profiles, projects, project_members (role: leader / co_lead / member), invites, milestones, tasks, chat_messages; constraints incl. exactly one leader per project) — D1
 - [ ] 2.11 Row-level security policies `docs/rls-policies.md` (leader / co-lead / member per table) — D1
 - [ ] 2.12 MCP tool spec `docs/mcp-tools.md` (e.g. add/update/remove task, reassign task, shift milestone, change scope; inputs, validation, errors) — D1
 - [ ] 2.13 API design `docs/api-design.md` (FastAPI endpoints, auth with Supabase JWT, request/response shapes) — D1

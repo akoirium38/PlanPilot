@@ -14,6 +14,9 @@
 ### Language
 - Regardless of the input language, all output must be in English.
 
+### Version notes
+- This project doesn't use `version.md`. When committing (e.g. `/commit`), skip the `/version-note` check and don't suggest running it.
+
 ### Technologies
 - Before the development phase (Stage 3) starts, tell the user which languages and technologies will be used.
 
