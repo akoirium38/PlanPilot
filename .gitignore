@@ -26,4 +26,25 @@ project-local-note.md
 # Claude Code local settings
 .claude/settings.local.json
 
-# Language-specific entries (e.g. bin/, obj/) are added once the backend language is decided in PRD.md
+# Python (backend)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node / Next.js (frontend)
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Supabase local
+supabase/.temp/
+supabase/.branches/

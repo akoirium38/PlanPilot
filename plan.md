@@ -1,0 +1,52 @@
+# Plan & progress
+
+Mark `[x]` as soon as each task is done.
+Owner: **D1** = Dev 1 (backend, AI, MCP), **D2** = Dev 2 (frontend, UI), **Both** = shared.
+
+### Stage 1 — PRD
+- [x] 1.1 Draft `PRD.md` from the project brief (backend language: Python)
+- [ ] 1.2 Resolve open questions in `PRD.md` §7, user approves PRD
+
+### Stage 2 — Design
+Each workflow is a Mermaid flowchart (`flowchart TD`) in `docs/workflows/`, covering the happy path and the edge cases (invalid input, errors, duplicates, timeouts, permission denied, etc.).
+
+**Workflows**
+- [ ] 2.1 Workflow: Sign up / log in (Supabase Auth) — D2
+- [ ] 2.2 Workflow: Create project + enter team (members, roles, skills, availability) — D2
+- [ ] 2.3 Workflow: Invite member + accept invite (expired / used / wrong-email invite) — D1
+- [ ] 2.4 Workflow: AI plan generation (LLM timeout, invalid output, regenerate) — D1
+- [ ] 2.5 Workflow: View plan (leader vs member view, no access) — D2
+- [ ] 2.6 Workflow: Member ticks own task done (not own task → denied) — D1
+- [ ] 2.7 Workflow: Chatbox edit — message → LLM → MCP tool calls → validate → save → reply (ambiguous request, invalid change, tool error) — D1
+- [ ] 2.8 Workflow: Load chat history — D2
+
+**Data, API & UI**
+- [ ] 2.9 Database design `docs/db-design.md` (ERD, tables: profiles, projects, project_members, invites, milestones, tasks, chat_messages; constraints) — D1
+- [ ] 2.10 Row-level security policies `docs/rls-policies.md` (leader vs member per table) — D1
+- [ ] 2.11 MCP tool spec `docs/mcp-tools.md` (e.g. add/update/remove task, reassign task, shift milestone, change scope; inputs, validation, errors) — D1
+- [ ] 2.12 API design `docs/api-design.md` (FastAPI endpoints, auth with Supabase JWT, request/response shapes) — D1
+- [ ] 2.13 UI screens in Stitch (login, project setup, plan view, chat panel, invite) — D2
+- [ ] 2.14 Cross-check workflows ↔ DB ↔ RLS ↔ MCP tools ↔ API ↔ UI, user approves design — Both
+
+### Stage 3 — Implement
+**Setup**
+- [ ] 3.0.1 Initialize backend: Python + FastAPI + pytest, finish VS Code setup (`launch.json`, `tasks.json`) — D1
+- [ ] 3.0.2 Initialize frontend: Next.js (TypeScript) + test framework — D2
+- [ ] 3.0.3 Supabase project, migrations, RLS policies, seed data — D1
+- [ ] 3.0.4 MCP server skeleton (Python MCP SDK) + LLM client with tool calling — D1
+- [ ] 3.0.5 Auth wiring: Supabase Auth in frontend, JWT verification in FastAPI — Both
+
+**Functions**
+- [ ] 3.1 2.1 Sign up / log in — D2
+- [ ] 3.2 2.2 Create project + enter team — D1 (API) + D2 (UI)
+- [ ] 3.3 2.3 Invite member + accept invite — D1 (API) + D2 (UI)
+- [ ] 3.4 2.4 AI plan generation — D1 (AI) + D2 (UI)
+- [ ] 3.5 2.5 View plan (role-based) — D2
+- [ ] 3.6 2.6 Member ticks own task done — D1 (API/RLS) + D2 (UI)
+- [ ] 3.7 2.7 Chatbox edit via MCP tools — D1 (MCP tools + AI) + D2 (chat UI)
+- [ ] 3.8 2.8 Load chat history — D2
+
+### Stage 4 — Test & release
+- [ ] 4.1 End-to-end test of all workflows (happy path + edge cases)
+- [ ] 4.2 Security check: RLS (member can't edit others' tasks, non-member can't read project)
+- [ ] 4.3 Deploy frontend + backend, final review

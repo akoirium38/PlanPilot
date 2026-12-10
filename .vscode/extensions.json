@@ -3,6 +3,12 @@
     "editorconfig.editorconfig",
     "yzhang.markdown-all-in-one",
     "bierner.markdown-mermaid",
-    "eamodio.gitlens"
+    "eamodio.gitlens",
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.debugpy",
+    "charliermarsh.ruff",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode"
   ]
 }

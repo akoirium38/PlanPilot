@@ -3,7 +3,9 @@
 ## Project setup
 - **IDE:** VS Code
 - **Development methodology:** Waterfall
-- **Backend language:** _Not decided yet — to be set in `PRD.md`._
+- **Backend language:** Python (FastAPI + MCP Python SDK), recorded in `PRD.md`
+- **Frontend:** Next.js (TypeScript), UI designed in Stitch
+- **Auth / DB:** Supabase (Auth, Postgres, row-level security)
 
 ## Rules
 
