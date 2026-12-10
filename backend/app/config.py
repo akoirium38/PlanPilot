@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     # Total tries per Gemini call (1 = no retry). Only overload / server errors are retried.
     # 3 tries x 30 s + waits stays under the 120 s request budget (docs/api-design.md).
     gemini_retry_attempts: int = 3
+    # 2.4: total time for one plan generation (all Gemini attempts), under the 120 s
+    # request timeout in docs/api-design.md.
+    plan_generation_budget_seconds: float = 110.0
 
     # MCP server (docs/mcp-tools.md): its own process on localhost
     mcp_host: str = "127.0.0.1"

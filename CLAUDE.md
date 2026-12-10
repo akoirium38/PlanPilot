@@ -9,6 +9,23 @@
 - **AI:** Google Gemini (Google AI Studio API key) with tool calling, via an MCP server
 - **Deployment:** run locally for now
 
+## Project structure
+
+```
+PlanPilot/
+├── PRD.md, plan.md          # requirements; Waterfall checklist (mark [x] when done)
+├── common_errors.md         # mistakes found so far and their fixes
+├── docs/                    # design: api-design, db-design, rls-policies, mcp-tools, workflows/ (2.x flowcharts)
+├── supabase/
+│   └── migrations/          # schema, RLS, RPC functions (pushed to hosted Supabase; never edit a pushed one)
+├── backend/                 # D1: FastAPI + MCP server (uv, Python 3.12+)
+│   ├── app/                 # api/v1 routers, ai/ (Gemini, plan generation, tool loop), mcp_server/, auth, permissions
+│   ├── scripts/             # seed.py (demo data), get_token.py (demo user token for /docs)
+│   ├── tests/               # unit tests; integration/ runs against hosted Supabase (-m integration)
+│   └── .env                 # keys, git-ignored (template: .env.example)
+└── frontend/                # D2: Next.js (app/, components/, lib/, __tests__/); .env.local git-ignored
+```
+
 ## Rules
 
 ### Language

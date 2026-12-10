@@ -59,11 +59,15 @@ class GeminiClient:
         contents: list[types.Content],
         system_instruction: str | None = None,
         tool: types.Tool | None = None,
+        response_json_schema: dict | None = None,
     ) -> types.GenerateContentResponse:
+        """With response_json_schema, Gemini answers with JSON shaped by that schema (2.4)."""
         config = types.GenerateContentConfig(
             system_instruction=system_instruction,
             tools=[tool] if tool else None,
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+            response_mime_type="application/json" if response_json_schema else None,
+            response_json_schema=response_json_schema,
         )
         try:
             return await self._client.aio.models.generate_content(

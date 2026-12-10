@@ -284,6 +284,13 @@ This is **synchronous**: the request waits until the plan is saved or fails, wit
 
 Returns: `200` + the same body as `GET /plan`.
 
+How it runs (added in 3.4). The Gemini calls happen between two short transactions, so no database transaction stays open while Gemini works:
+1. `public.start_plan_generation(project_id, replace)` checks B, C, D and F, locks the project row, and sets `plan_status = generating` with a new `generation_started_at`. Two clicks at the same moment can't both start.
+2. The backend asks Gemini for the plan as JSON that matches a schema. Team members appear as `m1`, `m2` … instead of uuids. The answer is checked against the 2.4 rules, and if it fails, the errors go back to Gemini, at most 3 attempts in total. Each Gemini call also retries 429 and 5xx errors itself. All of it must fit in `PLAN_GENERATION_BUDGET_SECONDS` (110 s).
+3. `public.save_generated_plan(project_id, started_at, milestones)` replaces milestones and tasks and sets `plan_status = ready`, all in one transaction. Or `public.cancel_plan_generation(project_id, started_at, previous_status)` puts the status back.
+
+All three functions run with the caller's own rights, so RLS still applies. `started_at` identifies the run: one that was taken over after the 5-minute stale limit can't save over a newer one. The system note in `chat_messages` (Q) is written with the secret key; if that fails, the plan is still saved.
+
 | 2.4 step | Status | Code |
 |---|---|---|
 | B not an editor | 403 | `EDITOR_ONLY` |
@@ -293,6 +300,8 @@ Returns: `200` + the same body as `GET /plan`.
 | E4 Gemini timeout / API error | 503 | `AI_UNAVAILABLE` |
 | E5 no valid plan after 2 retries | 502 | `AI_INVALID_OUTPUT` |
 | E6 DB error | 500 | `INTERNAL_ERROR` |
+| The run was taken over by a newer one (stale limit) | 409 | `GENERATION_SUPERSEDED` |
+| Gemini not set up in `.env` | 503 | `AI_UNAVAILABLE` |
 
 On every error, `plan_status` goes back to its earlier value and the old plan stays as it was (2.4).
 

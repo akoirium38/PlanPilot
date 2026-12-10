@@ -42,7 +42,7 @@ Each workflow is a Mermaid flowchart (`flowchart TD`) in `docs/workflows/`, cove
 - [x] 3.1 2.1 Sign up / log in — D2
 - [ ] 3.2 2.2 Create project + enter team — D1 (API) + D2 (UI) (D1 part done: `POST /projects` with the team in one request; D2 part open)
 - [ ] 3.3 2.3 Invite member + accept invite — D1 (API) + D2 (UI) (D1 part done: create / list / revoke / accept invite endpoints; D2 part open)
-- [ ] 3.4 2.4 AI plan generation — D1 (AI) + D2 (UI)
+- [ ] 3.4 2.4 AI plan generation — D1 (AI) + D2 (UI) (D1 part done: `POST /projects/{id}/plan/generate`; D2 part open)
 - [x] 3.5 2.5 View plan (role-based) — D2
 - [ ] 3.6 2.6 Member ticks own task done — D1 (API/RLS) + D2 (UI)
 - [ ] 3.7 2.7 Chatbox edit via MCP tools — D1 (MCP tools + AI) + D2 (chat UI)
