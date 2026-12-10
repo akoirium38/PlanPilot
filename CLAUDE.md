@@ -6,6 +6,8 @@
 - **Backend language:** Python (FastAPI + MCP Python SDK), recorded in `PRD.md`
 - **Frontend:** Next.js (TypeScript), UI designed in Stitch
 - **Auth / DB:** Supabase (Auth, Postgres, row-level security)
+- **AI:** Google Gemini (Google AI Studio API key) with tool calling, via an MCP server
+- **Deployment:** run locally for now
 
 ## Rules
 
