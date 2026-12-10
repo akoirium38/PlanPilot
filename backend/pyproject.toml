@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 dependencies = [
     "fastapi[standard]>=0.166.0",
     "pydantic-settings>=2.16.4",
+    "supabase>=2.34.1",
 ]
 
 [dependency-groups]
@@ -17,7 +18,8 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "-ra"
+addopts = "-ra -m 'not integration'"
+markers = ["integration: needs the hosted Supabase project (run with -m integration)"]
 
 [tool.ruff]
 line-length = 100

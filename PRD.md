@@ -56,4 +56,4 @@ Proposed repo layout: `frontend/` (Next.js), `backend/` (FastAPI + MCP server), 
 | Member availability | Not collected or used for planning (removed during design, 2026-12-10) |
 
 ## 8. Open points
-- Supabase: hosted free-tier project or local via Supabase CLI (Docker)? Decide at task 3.0.3.
+- ~~Supabase: hosted or local?~~ Decided at 3.0.3 (2026-12-10): **hosted** free-tier project, shared by both devs. Migrations live in `supabase/migrations/` and are applied with `npx supabase db push`.
