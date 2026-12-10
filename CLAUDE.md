@@ -70,5 +70,10 @@ flowchart TD
     G --> H[Show success]
 ```
 
+### Working as Dev 1 or Dev 2
+- The team has 2 developers: **Dev 1 (D1)** = backend, AI, MCP; **Dev 2 (D2)** = frontend, UI. Each task in `plan.md` is tagged with its owner.
+- When developing (design or implementation work), if it is not known whether the user is Dev 1 or Dev 2 in this session, ask before starting.
+- Then work only on that dev's tasks in `plan.md`. For shared tasks (e.g. `D1 (API) + D2 (UI)` or `Both`), do only that dev's part, and don't touch the other dev's tasks or code.
+
 ### Stage 3 — Implementation flow
 - Implement functions one by one. After each function, stop and wait for the user's go-ahead before starting the next, so they can review it (and possibly use `/explain`).
