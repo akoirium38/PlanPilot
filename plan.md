@@ -24,7 +24,7 @@ Each workflow is a Mermaid flowchart (`flowchart TD`) in `docs/workflows/`, cove
 
 **Data, API & UI**
 - [x] 2.10 Database design `docs/db-design.md` (ERD, tables: profiles, projects, project_members (role: leader / co_lead / member), invites, milestones, tasks, chat_messages; constraints incl. exactly one leader per project) — D1
-- [ ] 2.11 Row-level security policies `docs/rls-policies.md` (leader / co-lead / member per table) — D1
+- [x] 2.11 Row-level security policies `docs/rls-policies.md` (leader / co-lead / member per table) — D1
 - [ ] 2.12 MCP tool spec `docs/mcp-tools.md` (e.g. add/update/remove task, reassign task, shift milestone, change scope; inputs, validation, errors) — D1
 - [ ] 2.13 API design `docs/api-design.md` (FastAPI endpoints, auth with Supabase JWT, request/response shapes) — D1
 - [ ] 2.14 UI screens in Stitch (login, project setup, plan view, chat panel, invite, member roles) — D2
