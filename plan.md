@@ -36,7 +36,7 @@ Each workflow is a Mermaid flowchart (`flowchart TD`) in `docs/workflows/`, cove
 - [x] 3.0.2 Initialize frontend: Next.js (TypeScript) + test framework — D2
 - [x] 3.0.3 Supabase (decide hosted vs local CLI), migrations, RLS policies, seed data — D1
 - [x] 3.0.4 MCP server skeleton (Python MCP SDK) + Gemini client with tool calling (Google AI Studio API key in `.env`) — D1
-- [ ] 3.0.5 Auth wiring: Supabase Auth in frontend, JWT verification in FastAPI — Both
+- [ ] 3.0.5 Auth wiring: Supabase Auth in frontend, JWT verification in FastAPI — Both (D1 part done: JWT verification + `GET /me`; D2 part open)
 
 **Functions**
 - [x] 3.1 2.1 Sign up / log in — D2

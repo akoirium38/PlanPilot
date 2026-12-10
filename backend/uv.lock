@@ -1350,6 +1350,7 @@ dependencies = [
     { name = "google-genai" },
     { name = "mcp" },
     { name = "pydantic-settings" },
+    { name = "pyjwt", extra = ["crypto"] },
     { name = "supabase" },
 ]
 
@@ -1365,6 +1366,7 @@ requires-dist = [
     { name = "google-genai", specifier = ">=3.9.0" },
     { name = "mcp", specifier = ">=2.3.0" },
     { name = "pydantic-settings", specifier = ">=2.16.4" },
+    { name = "pyjwt", extras = ["crypto"], specifier = ">=2.15.1" },
     { name = "supabase", specifier = ">=2.34.1" },
 ]
 

@@ -22,7 +22,7 @@ Authorization: Bearer <Supabase access token>
 ```
 
 A FastAPI dependency, `current_user`, verifies the token on every request:
-1. It checks the signature against the project's JWKS (`<SUPABASE_URL>/auth/v1/.well-known/jwks.json`, cached), the issuer (`<SUPABASE_URL>/auth/v1`) and the audience (`authenticated`). If the Supabase project has no asymmetric signing keys (the JWKS is empty), it falls back to the legacy JWT secret from `.env`. The choice is made in 3.0.5.
+1. It checks the signature against the project's JWKS (`<SUPABASE_URL>/auth/v1/.well-known/jwks.json`, cached), the issuer (`<SUPABASE_URL>/auth/v1`), the audience (`authenticated`), `sub` and expiry. Decided in 3.0.5: the hosted project signs with an **ES256** key, so only asymmetric algorithms are accepted and no legacy JWT secret is used. A 30-second clock-skew allowance is applied, because Supabase's clock ran about 1 s ahead and fresh tokens were otherwise rejected.
 2. It reads `sub` (the user id) and `email`.
 3. It creates a **per-request Supabase client with the user's token**, so every query runs under RLS (2.11).
 
@@ -33,6 +33,7 @@ A second dependency, `project_role(project_id)`, looks up the caller's role in t
 | No header | 401 | `AUTH_MISSING` |
 | Bad signature, wrong issuer / audience | 401 | `AUTH_INVALID` |
 | Token expired | 401 | `AUTH_EXPIRED`. The frontend refreshes the session and retries once |
+| Login service (JWKS) can't be reached | 503 | `AUTH_UNAVAILABLE` |
 | Not a member of the project | 403 | `NOT_A_PROJECT_MEMBER` |
 | Member, but the action needs leader / co-lead | 403 | `EDITOR_ONLY` |
 | Action needs the leader | 403 | `LEADER_ONLY` |
