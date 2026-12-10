@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { PlanView } from "@/components/plan-view";
 import type { PlanSource } from "@/lib/plan/load";
 import type { Member, Milestone, Project, Task } from "@/lib/plan/types";
@@ -46,6 +46,8 @@ function fakeSource(userId: string | null, data: { members?: Member[]; tasks?: T
 }
 
 describe("PlanView", () => {
+  afterEach(() => cleanup());
+
   it("shows the plan to a member, marks their own task, and shows their role", async () => {
     render(<PlanView projectId="p1" source={fakeSource("u2")} />);
 
